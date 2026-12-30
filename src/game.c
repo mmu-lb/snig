@@ -12,6 +12,7 @@ void GameInit(Game *g) {
     PlayerInit(&g->player, PLAYER_SPAWN);
     CameraInit(&g->camera);
     g->editing = false;
+    g->showDebug = false;
 }
 
 void GameFrame(Game *g, const Input *in, float frameDt) {
@@ -27,6 +28,8 @@ void GameFrame(Game *g, const Input *in, float frameDt) {
         CameraScroll(&g->camera, in->moveX, in->moveY, frameDt);
         EditorUpdate(&g->level, in, g->camera, LVL_PATH);
     }
+
+    if (in->toggleDebug) g->showDebug = !g->showDebug;
 }
 
 void GameUpdate(Game *g, const Input *in, float dt) {

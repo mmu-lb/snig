@@ -11,6 +11,7 @@ typedef struct {
   Player   player;
   Camera2D camera;
   bool     editing;
+  bool     showDebug;
 } Game;
 
 void GameInit(Game *game);

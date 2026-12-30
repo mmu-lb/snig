@@ -4,10 +4,13 @@
 #include "config.h"
 #include "game.h"
 #include "input.h"
+#include "debug.h"
 
 int main(void) {
     SetConfigFlags(FLAG_WINDOW_HIGHDPI | FLAG_VSYNC_HINT);
     InitWindow(WINDOW_W, WINDOW_H, WINDOW_TITLE);
+
+    DebugInit();
 
     RenderTexture2D target = LoadRenderTexture(GAME_W, GAME_H);
     SetTextureFilter(target.texture, TEXTURE_FILTER_POINT);
@@ -47,10 +50,12 @@ int main(void) {
         BeginDrawing();
             ClearBackground(BLACK);
             DrawTexturePro(target.texture, (Rectangle){ 0, 0, GAME_W, -GAME_H }, (Rectangle){ offX, offY, drawW, drawH }, (Vector2){ 0, 0 }, 0.0f, WHITE);
+            DebugDraw(&game);
         EndDrawing();
     }
 
     UnloadRenderTexture(target);
+    DebugUnload();
     CloseWindow();
     return 0;
 }

@@ -14,6 +14,8 @@ void InputPoll(Input *in, Vector2 mouse) {
     in->erase = IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
 
     in->mouse = mouse;
+
+    in->toggleDebug = IsKeyPressed(KEY_Q);
 }
 
 void InputEndStep(Input *in) {

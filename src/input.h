@@ -9,6 +9,8 @@ typedef struct {
     float moveY;
     bool  jumpPressed;
 
+    bool toggleDebug;
+
     bool toggleEdit;
     bool paint;
     bool erase;
