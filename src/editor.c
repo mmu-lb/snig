@@ -1,0 +1,43 @@
+#include "editor.h"
+#include "config.h"
+#include "input.h"
+#include "level.h"
+#include <math.h>
+#include <raylib.h>
+#include <stdbool.h>
+
+static bool TileUnderMouse(const Input *in, Camera2D cam, int *col, int *row) {
+    Vector2 w = GetScreenToWorld2D(in->mouse, cam);
+    *col = (int) floorf(w.x / TILE_SIZE);
+    *row = (int) floorf(w.y / TILE_SIZE);
+
+    return *col >= 0 && *col < LEVEL_COLS && *row >= 0 && *row < LEVEL_ROWS; 
+}
+void EditorUpdate(Level *lvl, const Input *in, Camera2D cam, const char *path) {
+    int col, row;
+    if (TileUnderMouse(in, cam, &col, &row)) {
+        if (in->paint) lvl->grid[row][col] = TILE_SOLID;
+        if (in->erase) lvl->grid[row][col] = TILE_EMPTY;
+    }
+
+    if (in->save) {
+        if (LevelSave(lvl, path)) {
+            TraceLog(LOG_INFO, "Saved %s", path);
+        } else {
+            TraceLog(LOG_ERROR, "Could not save %s.", path);
+        }
+    }
+}
+
+void EditorDraw(const Input *in, Camera2D cam) {
+    for (int r = 0; r <= LEVEL_ROWS; r++)DrawLine(0, r * TILE_SIZE, LEVEL_COLS * TILE_SIZE, r * TILE_SIZE, GRID_COLOUR);
+    for (int c = 0; c <= LEVEL_COLS; c++)DrawLine(c * TILE_SIZE, 0, c * TILE_SIZE, LEVEL_ROWS * TILE_SIZE, GRID_COLOUR);
+
+    int col, row;
+    if (TileUnderMouse(in, cam, &col, &row)) DrawRectangleLines(col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE, RED);
+}
+
+void EditorDrawHud(void) {
+    // blank, want no HUD for now.
+    // DrawText("EDIT  LMB: place  RMB: erase  Ctrl+S: save  E: play", 4, 4, 10, WHITE);
+}

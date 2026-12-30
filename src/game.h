@@ -1,0 +1,21 @@
+#ifndef GAME_HEADER
+#define GAME_HEADER
+
+#include <raylib.h>
+#include "level.h"
+#include "player.h"
+#include "input.h"
+
+typedef struct {
+  Level    level;
+  Player   player;
+  Camera2D camera;
+  bool     editing;
+} Game;
+
+void GameInit(Game *game);
+void GameFrame(Game *game, const Input *in, float frameDt);
+void GameUpdate(Game *game, const Input *in, float dt);
+void GameDraw(const Game *g, const Input *in);
+
+#endif

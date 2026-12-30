@@ -1,0 +1,8 @@
+config.h   (nothing)
+input.h    (nothing of ours)
+level.h    (config)
+camera.h   (config, level)
+player.h   (level, input, config)
+editor.h   (level, input)
+game.h     (level, player, input, camera)    game.c also uses editor
+main.c     (game, input, config)

@@ -1,0 +1,22 @@
+#ifndef INPUT_HEADER
+#define INPUT_HEADER
+
+#include <stdbool.h>
+#include <raylib.h>
+
+typedef struct {
+    float moveX;
+    float moveY;
+    bool  jumpPressed;
+
+    bool toggleEdit;
+    bool paint;
+    bool erase;
+    bool save;
+    Vector2 mouse;
+} Input;
+
+void InputPoll(Input *in, Vector2 mouse);
+void InputEndStep(Input *in);
+
+#endif
