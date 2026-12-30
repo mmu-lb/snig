@@ -13,6 +13,8 @@
 #define DEBUG_FONT_SPACING 0.0f
 #define DEBUG_BG           DARKGREEN
 #define DEBUG_BG_ALPHA     0.8f
+#define DEBUG_MAX_LINES    16
+#define DEBUG_LINE_LENGTH  64
 
 void DebugInit(void);
 void DebugUnload(void);

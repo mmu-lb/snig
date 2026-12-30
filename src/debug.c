@@ -1,40 +1,48 @@
 #include "debug.h"
 #include "game.h"
+#include <stdarg.h>
 #include <raylib.h>
 #include <stddef.h>
-#define RAYGUI_IMPLEMENTATION
-#include <raygui.h>
+#include <stdio.h>
 
 static Font debugFont;
+static char lines[DEBUG_MAX_LINES][DEBUG_LINE_LENGTH];
+static int  lineCount;
 
 void DebugInit(void) {
-    debugFont = LoadFontEx(DEBUG_FONT, 30, NULL, 0);
+    debugFont = LoadFontEx(DEBUG_FONT, DEBUG_FONT_SIZE, NULL, 0);
     SetTextureFilter(debugFont.texture, TEXTURE_FILTER_BILINEAR);
-    GuiSetFont(debugFont);
-    GuiSetStyle(DEFAULT, TEXT_SIZE, 12);  
 }
 
 void DebugUnload(void) {
-    UnloadFont(debugFont); }
+    UnloadFont(debugFont);
+}
+
+static void Line(const char *fmt, ...) {
+    if (lineCount >= DEBUG_MAX_LINES) return;
+
+    va_list args;
+    va_start(args, fmt);
+    vsnprintf(lines[lineCount++], DEBUG_LINE_LENGTH, fmt, args);
+    va_end(args);
+}
 
 void DebugDraw(const Game *g) {
-    if (g->showDebug) {
-        const char * messages[] = {
-            TextFormat("FPS: %d ", GetFPS()),
-            TextFormat("Pos: (%.1f, %.1f) ", g->player.box.x, g->player.box.y),
-            TextFormat("Vel: (%.1f, %.1f) ", g->player.vel.x, g->player.vel.y),
-            TextFormat("Grounded: %s ", g->player.onGround ? "true" : "false"),
-        };
-        const size_t entries = sizeof(messages) / sizeof(messages[0]);
+    if (!g->showDebug) return;
 
-        float debug_y = entries * DEBUG_FONT_SIZE + 2 * DEBUG_MARGIN;
-        Vector2 pos = (Vector2){DEBUG_X + DEBUG_MARGIN, DEBUG_Y + DEBUG_MARGIN};
-        Rectangle rec = {DEBUG_X, DEBUG_Y, DEBUG_W, debug_y};
-        DrawRectangleRec(rec, Fade(DEBUG_BG, DEBUG_BG_ALPHA));
+    lineCount = 0;
+    Line("FPS: %d ", GetFPS());
+    Line("Pos: (%.1f, %.1f) ", g->player.box.x, g->player.box.y);
+    Line("Vel: (%.1f, %.1f) ", g->player.vel.x, g->player.vel.y);
+    Line("Grounded: %s ", g->player.onGround ? "true" : "false");
+    Line("Camera: (%.1f, %.1f) ", g->camera.target.x, g->camera.target.y);
+
+    Rectangle rec = {DEBUG_X, DEBUG_Y, DEBUG_W, lineCount * DEBUG_FONT_SIZE + 2 * DEBUG_MARGIN};
+    DrawRectangleRec(rec, Fade(DEBUG_BG, DEBUG_BG_ALPHA));
     
-        for (size_t i = 0; i < entries; i++) {
-            DrawTextEx(debugFont, messages[i], pos, DEBUG_FONT_SIZE, DEBUG_FONT_SPACING, DEBUG_FONT_COLOUR);
-            pos.y += DEBUG_FONT_SIZE;
-        }
+    Vector2 pos = (Vector2) {DEBUG_X + DEBUG_MARGIN, DEBUG_Y + DEBUG_MARGIN};
+    for (int i = 0; i < lineCount; i++) {
+        DrawTextEx(debugFont, lines[i], pos, DEBUG_FONT_SIZE, DEBUG_FONT_SPACING, DEBUG_FONT_COLOUR);
+        pos.y += DEBUG_FONT_SIZE;
     }
 }
