@@ -1,6 +1,7 @@
 #include "debug.h"
 #include "game.h"
 #include <raylib.h>
+#include <stddef.h>
 #define RAYGUI_IMPLEMENTATION
 #include <raygui.h>
 
@@ -18,19 +19,22 @@ void DebugUnload(void) {
 
 void DebugDraw(const Game *g) {
     if (g->showDebug) {
-      const float entries = 4;
-      float debug_y = entries * DEBUG_FONT_SIZE + 2 * DEBUG_MARGIN;
-      Vector2 pos = (Vector2) {DEBUG_X + DEBUG_MARGIN, DEBUG_Y + DEBUG_MARGIN};
+        const char * messages[] = {
+            TextFormat("FPS: %d ", GetFPS()),
+            TextFormat("Pos: (%.1f, %.1f) ", g->player.box.x, g->player.box.y),
+            TextFormat("Vel: (%.1f, %.1f) ", g->player.vel.x, g->player.vel.y),
+            TextFormat("Grounded: %s ", g->player.onGround ? "true" : "false"),
+        };
+        const size_t entries = sizeof(messages) / sizeof(messages[0]);
 
-      Rectangle rec = {DEBUG_X, DEBUG_Y, DEBUG_W, debug_y};
-      DrawRectangleRec(rec, Fade(DEBUG_BG, DEBUG_BG_ALPHA));
-
-      DrawTextEx(debugFont, TextFormat("FPS: %d", GetFPS()), pos , DEBUG_FONT_SIZE, 1, DEBUG_FONT_COL);
-      pos.y += DEBUG_FONT_SIZE;
-      DrawTextEx(debugFont, TextFormat("Pos: (%.1f, %.1f)", g->player.box.x, g->player.box.y), pos , DEBUG_FONT_SIZE, 1, DEBUG_FONT_COL);
-      pos.y += DEBUG_FONT_SIZE;
-      DrawTextEx(debugFont, TextFormat("Vel: (%.1f, %.1f)", g->player.vel.x, g->player.vel.y), pos , DEBUG_FONT_SIZE, 1, DEBUG_FONT_COL);
-      pos.y += DEBUG_FONT_SIZE;
-      DrawTextEx(debugFont, TextFormat("Grounded: %s", g->player.onGround ? "true" : "false"), pos , DEBUG_FONT_SIZE, 1, DEBUG_FONT_COL);
-  }
+        float debug_y = entries * DEBUG_FONT_SIZE + 2 * DEBUG_MARGIN;
+        Vector2 pos = (Vector2){DEBUG_X + DEBUG_MARGIN, DEBUG_Y + DEBUG_MARGIN};
+        Rectangle rec = {DEBUG_X, DEBUG_Y, DEBUG_W, debug_y};
+        DrawRectangleRec(rec, Fade(DEBUG_BG, DEBUG_BG_ALPHA));
+    
+        for (size_t i = 0; i < entries; i++) {
+            DrawTextEx(debugFont, messages[i], pos, DEBUG_FONT_SIZE, DEBUG_FONT_SPACING, DEBUG_FONT_COLOUR);
+            pos.y += DEBUG_FONT_SIZE;
+        }
+    }
 }
