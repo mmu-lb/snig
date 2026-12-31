@@ -74,7 +74,6 @@ bool LevelOverlaps(const Level *lvl, Rectangle r) {
 
 void LevelDraw(const Level *lvl, Rectangle v) {
     TileRange t = LevelTilesInView(v);
-    
     for (int row = t.r0; row <= t.r1; row++) {
         for (int col = t.c0; col <= t.c1; col++) {
             if (lvl->grid[row][col] == TILE_SOLID) {

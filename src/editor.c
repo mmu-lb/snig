@@ -1,5 +1,4 @@
 #include "editor.h"
-#include "camera.h"
 #include "config.h"
 #include "input.h"
 #include "level.h"

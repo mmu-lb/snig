@@ -53,5 +53,4 @@ void DebugDraw(const Game *g) {
         
     DrawLine(GetScreenWidth() / 2, 0, GetScreenWidth() / 2, GetScreenHeight(), RAYWHITE);
     DrawLine(0, GetScreenHeight() / 2, GetScreenWidth(), GetScreenHeight() / 2, RAYWHITE);
-
 }
