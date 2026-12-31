@@ -5,17 +5,19 @@
 #include <raylib.h>
 
 typedef struct {
-    float moveX;
-    float moveY;
-    bool  jumpPressed;
+    float   moveX;
+    float   moveY;
+    bool    jumpPressed;
 
-    bool toggleDebug;
+    bool    toggleDebug;
 
-    bool toggleEdit;
-    bool paint;
-    bool erase;
-    bool save;
+    bool    toggleEdit;
+    bool    paint;
+    bool    erase;
+    bool    save;
     Vector2 mouse;
+    Vector2 mouseDelta;
+    bool    panHeld;
 } Input;
 
 void InputPoll(Input *in, Vector2 mouse);

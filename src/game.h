@@ -2,6 +2,7 @@
 #define GAME_HEADER
 
 #include <raylib.h>
+#include <stdbool.h>
 #include "level.h"
 #include "player.h"
 #include "input.h"
@@ -14,7 +15,7 @@ typedef struct {
   bool     showDebug;
 } Game;
 
-void GameInit(Game *game);
+bool GameInit(Game *game);
 void GameFrame(Game *game, const Input *in, float frameDt);
 void GameUpdate(Game *game, const Input *in, float dt);
 void GameDraw(const Game *g, const Input *in);

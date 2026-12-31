@@ -5,7 +5,8 @@
 
 void PlayerInit(Player *p, Vector2 pos) {
   *p = (Player) {
-    .box = { pos.x, pos.y, PLAYER_W, PLAYER_H}
+    .box = { pos.x, pos.y, PLAYER_W, PLAYER_H},
+    .dir = 1
   };
 }
 
@@ -15,6 +16,13 @@ void PlayerUpdate(Player *p, const Input *in, const Level *lvl, float dt) {
     if (p->vel.y > MAX_FALL) p->vel.y = MAX_FALL;
 
     if (in->jumpPressed && p->onGround) p->vel.y = -JUMP;
+
+    // flip direction if movement is in diferent direction
+    if (in->moveX > 0) {
+        p->dir = 1;
+    } else if (in->moveX < 0) {
+        p->dir = -1;
+    }
 
     // X axis
     p->box.x += p->vel.x * dt;
@@ -41,7 +49,8 @@ void PlayerUpdate(Player *p, const Input *in, const Level *lvl, float dt) {
 }
 
 void PlayerDraw(const Player *p) {
-  DrawRectangle((int)p->box.x, (int)p->box.y, (int)p->box.width, (int)p->box.height, PLAYER_COLOUR);
+    DrawRectangle((int)p->box.x, (int)p->box.y, (int)p->box.width, (int)p->box.height, PLAYER_COLOUR);
+    DrawCircle(p->box.x + p->box.width / 2 + p->dir * 0.25 * p->box.width, p->box.y + p->box.height / 3, 1.0f, BLACK);
 }
 
 Vector2 PlayerCenter(const Player *p) {

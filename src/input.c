@@ -8,12 +8,15 @@ void InputPoll(Input *in, Vector2 mouse) {
     if (IsKeyPressed(KEY_SPACE)) in->jumpPressed = true;
 
     in->toggleEdit = IsKeyPressed(KEY_E);
-    in->save = IsKeyDown(KEY_LEFT_CONTROL) && IsKeyPressed(KEY_S);
+    in->save = IsKeyPressed(KEY_F5);
 
     in->paint = IsMouseButtonDown(MOUSE_BUTTON_LEFT);
     in->erase = IsMouseButtonDown(MOUSE_BUTTON_RIGHT);
 
+    in->mouseDelta = (Vector2) { mouse.x - in->mouse.x, mouse.y - in->mouse.y };
     in->mouse = mouse;
+
+    in->panHeld = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);   
 
     in->toggleDebug = IsKeyPressed(KEY_Q);
 }

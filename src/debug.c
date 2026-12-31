@@ -1,4 +1,5 @@
 #include "debug.h"
+#include "config.h"
 #include "game.h"
 #include <stdarg.h>
 #include <raylib.h>
@@ -27,6 +28,7 @@ static void Line(const char *fmt, ...) {
     va_end(args);
 }
 
+
 void DebugDraw(const Game *g) {
     if (!g->showDebug) return;
 
@@ -37,6 +39,7 @@ void DebugDraw(const Game *g) {
     Line("Grounded: %s ", g->player.onGround ? "true" : "false");
     Line("Camera: (%.1f, %.1f) ", g->camera.target.x, g->camera.target.y);
     Line("Player center: (%.1f, %.1f) ", PlayerCenter(&g->player).x, PlayerCenter(&g->player).y);
+    Line("Player direction: %d ", g->player.dir);
 
     Rectangle rec = {DEBUG_X, DEBUG_Y, DEBUG_W, lineCount * DEBUG_FONT_SIZE + 2 * DEBUG_MARGIN};
     DrawRectangleRec(rec, Fade(DEBUG_BG, DEBUG_BG_ALPHA));
@@ -46,4 +49,8 @@ void DebugDraw(const Game *g) {
         DrawTextEx(debugFont, lines[i], pos, DEBUG_FONT_SIZE, DEBUG_FONT_SPACING, DEBUG_FONT_COLOUR);
         pos.y += DEBUG_FONT_SIZE;
     }
+    
+    DrawLine(WINDOW_W / 2, 0, WINDOW_W / 2, WINDOW_H, RAYWHITE);
+    DrawLine(0, WINDOW_H / 2, WINDOW_W, WINDOW_H / 2, RAYWHITE);
+
 }

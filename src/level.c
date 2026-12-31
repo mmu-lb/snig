@@ -12,7 +12,7 @@ void LevelInit(Level *lvl) {
 bool LevelLoad(Level *lvl, const char *path) {
     FILE *f = fopen(path, "r");
     if (!f) {
-        if (errno == ENOENT) {
+        if (errno == ENOENT) { // file does not exist
             LevelInit(lvl);
             if (!LevelSave(lvl, path)) {
                 perror("No level file found. Could not save blank file");

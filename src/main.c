@@ -10,13 +10,15 @@ int main(void) {
     SetConfigFlags(FLAG_WINDOW_HIGHDPI | FLAG_VSYNC_HINT);
     InitWindow(WINDOW_W, WINDOW_H, WINDOW_TITLE);
 
-    DebugInit();
+    Game game = {0};
+    if(!GameInit(&game)) {
+        CloseWindow();
+        return 1;
+    };
 
     RenderTexture2D target = LoadRenderTexture(GAME_W, GAME_H);
     SetTextureFilter(target.texture, TEXTURE_FILTER_POINT);
-
-    Game game = {0};
-    GameInit(&game);
+    DebugInit();
 
     const float STEP = 1.0f / FPS_TARGET;
     float acc = 0.0f;

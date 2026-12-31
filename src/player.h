@@ -19,6 +19,7 @@
 typedef struct {
   Rectangle box;
   Vector2   vel;
+  int      dir; // direction facing, 1 || -1
   bool      onGround;
 } Player;
 
