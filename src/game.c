@@ -1,4 +1,5 @@
 #include <raylib.h>
+#include <math.h>
 #include "input.h"
 #include "player.h"
 #include "game.h"
@@ -11,6 +12,7 @@ void GameInit(Game *g) {
     if (!LevelLoad(&g->level, LVL_PATH )) TraceLog(LOG_ERROR, "Failed to load level");
     PlayerInit(&g->player, PLAYER_SPAWN);
     CameraInit(&g->camera);
+    CameraSnap(&g->camera, PlayerCenter(&g->player));
     g->editing = false;
     g->showDebug = false;
 }
@@ -18,9 +20,9 @@ void GameInit(Game *g) {
 void GameFrame(Game *g, const Input *in, float frameDt) {
     if (in->toggleEdit) {
         g->editing = !g->editing;
-        if (!g->editing) {
-            PlayerInit(&g->player, PLAYER_SPAWN);
-            CameraInit(&g->camera);
+        if (!g->editing) { // leaving editor mode
+            // PlayerInit(&g->player, PLAYER_SPAWN); dont want to reinitialize player
+            CameraSnap(&g->camera, PlayerCenter(&g->player));
         }
     }
 
@@ -35,13 +37,20 @@ void GameFrame(Game *g, const Input *in, float frameDt) {
 void GameUpdate(Game *g, const Input *in, float dt) {
     if (g->editing) return;
     PlayerUpdate(&g->player, in, &g->level, dt);
+    CameraFollow(&g->camera, PlayerCenter(&g->player), dt);
 }
 
 void GameDraw(const Game *g, const Input *in) {
-    BeginMode2D(g->camera);
+    // need to understand this copy of camera, used for editor mode??
+
+    Camera2D cam = g->camera;
+    cam.target.x = floorf(cam.target.x);
+    cam.target.y = floorf(cam.target.y);
+    
+    BeginMode2D(cam);
         LevelDraw(&g->level);
         PlayerDraw(&g->player);
-        if (g->editing) EditorDraw(in, g->camera);
+        if (g->editing) EditorDraw(in, cam);
     EndMode2D();
 
     if (g->editing) EditorDrawHud();

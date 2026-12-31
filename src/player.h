@@ -25,5 +25,6 @@ typedef struct {
 void PlayerInit(Player *p, Vector2 pos);
 void PlayerUpdate(Player *p, const Input *in, const Level *lvl, float dt);
 void PlayerDraw(const Player *p);
+Vector2 PlayerCenter(const Player *p);
 
 #endif

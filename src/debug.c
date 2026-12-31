@@ -36,6 +36,7 @@ void DebugDraw(const Game *g) {
     Line("Vel: (%.1f, %.1f) ", g->player.vel.x, g->player.vel.y);
     Line("Grounded: %s ", g->player.onGround ? "true" : "false");
     Line("Camera: (%.1f, %.1f) ", g->camera.target.x, g->camera.target.y);
+    Line("Player center: (%.1f, %.1f) ", PlayerCenter(&g->player).x, PlayerCenter(&g->player).y);
 
     Rectangle rec = {DEBUG_X, DEBUG_Y, DEBUG_W, lineCount * DEBUG_FONT_SIZE + 2 * DEBUG_MARGIN};
     DrawRectangleRec(rec, Fade(DEBUG_BG, DEBUG_BG_ALPHA));

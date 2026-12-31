@@ -5,7 +5,7 @@
 
 #define DEBUG_X            5
 #define DEBUG_Y            5
-#define DEBUG_W            160
+#define DEBUG_W            210
 #define DEBUG_MARGIN       5
 #define DEBUG_FONT         "/usr/share/fonts/TTF/RobotoMono-Regular.ttf"
 #define DEBUG_FONT_SIZE    16

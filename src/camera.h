@@ -5,8 +5,11 @@
 
 #define CAMERA_SPEED        600.0f
 #define CAMERA_DEFAULT_ZOOM 1.0f
+#define CAMERA_FOLLOW_SPEED 8.0f
 
 void CameraInit(Camera2D *c);
 void CameraScroll(Camera2D *c, float dx, float dy, float dt);
+void CameraFollow(Camera2D *c, Vector2 focus, float dt);
+void CameraSnap(Camera2D *c, Vector2 focus);
 
 #endif

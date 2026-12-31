@@ -30,8 +30,8 @@ void EditorUpdate(Level *lvl, const Input *in, Camera2D cam, const char *path) {
 }
 
 void EditorDraw(const Input *in, Camera2D cam) {
-    for (int r = 0; r <= LEVEL_ROWS; r++)DrawLine(0, r * TILE_SIZE, LEVEL_COLS * TILE_SIZE, r * TILE_SIZE, GRID_COLOUR);
-    for (int c = 0; c <= LEVEL_COLS; c++)DrawLine(c * TILE_SIZE, 0, c * TILE_SIZE, LEVEL_ROWS * TILE_SIZE, GRID_COLOUR);
+    for (int r = 0; r <= LEVEL_ROWS; r++) DrawLine(0, r * TILE_SIZE, LEVEL_COLS * TILE_SIZE, r * TILE_SIZE, GRID_COLOUR);
+    for (int c = 0; c <= LEVEL_COLS; c++) DrawLine(c * TILE_SIZE, 0, c * TILE_SIZE, LEVEL_ROWS * TILE_SIZE, GRID_COLOUR);
 
     int col, row;
     if (TileUnderMouse(in, cam, &col, &row)) DrawRectangleLines(col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE, RED);

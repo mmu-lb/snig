@@ -1,4 +1,5 @@
 #include <math.h>
+#include <raylib.h>
 #include "player.h"
 #include "level.h"
 
@@ -41,4 +42,8 @@ void PlayerUpdate(Player *p, const Input *in, const Level *lvl, float dt) {
 
 void PlayerDraw(const Player *p) {
   DrawRectangle((int)p->box.x, (int)p->box.y, (int)p->box.width, (int)p->box.height, PLAYER_COLOUR);
+}
+
+Vector2 PlayerCenter(const Player *p) {
+    return (Vector2) { p->box.x + p->box.width / 2, p->box.y + p->box.height / 2};
 }
