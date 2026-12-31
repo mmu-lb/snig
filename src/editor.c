@@ -7,6 +7,8 @@
 #include <stdbool.h>
 
 static bool TileUnderMouse(const Input *in, Camera2D cam, int *col, int *row) {
+    if (in->mouse.x < 0 || in->mouse.y < 0 || in->mouse.x >= GAME_W || in->mouse.y >= GAME_H) return false;
+
     Vector2 w = GetScreenToWorld2D(in->mouse, cam);
     *col = (int) floorf(w.x / TILE_SIZE);
     *row = (int) floorf(w.y / TILE_SIZE);
