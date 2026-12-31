@@ -17,4 +17,6 @@ void CameraPan(Camera2D *c, float dx, float dy);
 void CameraFollow(Camera2D *c, Vector2 focus, float dt);
 void CameraSnap(Camera2D *c, Vector2 focus);
 
+Rectangle CameraView(const Camera2D *c);
+
 #endif

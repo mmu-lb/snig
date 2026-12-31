@@ -8,7 +8,7 @@
 #include "editor.h"
 #include "camera.h"
 
-#define LVL_PATH "./src/level-1.lvl"
+#define LVL_PATH "./levels/level-1.lvl"
 
 // a focus point above and ahead of the player for the camera to center on
 static Vector2 CameraFocus(const Player *p) {
@@ -61,11 +61,12 @@ void GameDraw(const Game *g, const Input *in) {
     Camera2D cam = g->camera;
     cam.target.x = floorf(cam.target.x);
     cam.target.y = floorf(cam.target.y);
+    Rectangle view = CameraView(&cam);
     
     BeginMode2D(cam);
-        LevelDraw(&g->level);
+        LevelDraw(&g->level, view);
         PlayerDraw(&g->player);
-        if (g->editing) EditorDraw(in, cam);
+        if (g->editing) EditorDraw(in, cam, view);
     EndMode2D();
 
     if (g->editing) EditorDrawHud();

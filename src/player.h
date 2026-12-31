@@ -4,7 +4,7 @@
 #define PLAYER_W      12
 #define PLAYER_H      20
 #define PLAYER_COLOUR RED
-#define PLAYER_SPAWN  ((Vector2){ 40, 100 })
+#define PLAYER_SPAWN  ((Vector2){ 600, 600 })
 
 #define MOVE     120.0f
 #define JUMP     340.0f

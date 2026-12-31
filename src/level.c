@@ -72,11 +72,30 @@ bool LevelOverlaps(const Level *lvl, Rectangle r) {
     return false;
 }
 
-void LevelDraw(const Level *lvl) {
-    for (int row = 0; row < LEVEL_ROWS; row++) {
-        for (int col = 0; col < LEVEL_COLS; col++) {
-            bool hasValue = lvl->grid[row][col] == TILE_SOLID;
-            if (hasValue) DrawRectangle(col* TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE, BLUE);
+void LevelDraw(const Level *lvl, Rectangle v) {
+    TileRange t = LevelTilesInView(v);
+    
+    for (int row = t.r0; row <= t.r1; row++) {
+        for (int col = t.c0; col <= t.c1; col++) {
+            if (lvl->grid[row][col] == TILE_SOLID) {
+                DrawRectangle(col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE, BLUE);
+            }
         }
     }
+}
+
+TileRange LevelTilesInView(Rectangle v) {
+    TileRange t = {
+        .c0 = (int)floorf(v.x / TILE_SIZE),
+        .r0 = (int)floorf(v.y / TILE_SIZE),
+        .c1 = (int)floorf((v.x + v.width)  / TILE_SIZE),
+        .r1 = (int)floorf((v.y + v.height) / TILE_SIZE),
+    };
+
+    if (t.c0 < 0) t.c0 = 0;
+    if (t.r0 < 0) t.r0 = 0;
+    if (t.c1 > LEVEL_COLS - 1) t.c1 = LEVEL_COLS - 1;
+    if (t.r1 > LEVEL_ROWS - 1) t.r1 = LEVEL_ROWS - 1;
+
+    return t;
 }

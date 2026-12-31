@@ -17,11 +17,20 @@ typedef struct {
   int grid[LEVEL_ROWS][LEVEL_COLS];
 } Level;
 
+typedef struct {
+  int c0;
+  int c1;
+  int r0;
+  int r1;
+} TileRange;
+
 void LevelInit(Level *lvl);
 bool LevelLoad(Level *lvl, const char *path);
 bool LevelSave(const Level *lvl, const char *path);
 bool LevelSolidAt(const Level *lvl, int tx, int ty);
 bool LevelOverlaps(const Level *lvl, Rectangle r);
-void LevelDraw(const Level *lvl);
+void LevelDraw(const Level *lvl, Rectangle view);
+
+TileRange LevelTilesInView(Rectangle view);
 
 #endif

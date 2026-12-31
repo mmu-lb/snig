@@ -39,3 +39,7 @@ void CameraFollow(Camera2D *c, Vector2 focus, float dt) {
   c->target.x += (want.x - c->target.x) * t;
   c->target.y += (want.y - c->target.y) * t;  
 }
+
+Rectangle CameraView(const Camera2D *c) {
+  return (Rectangle) {c->target.x, c->target.y, GAME_W / c->zoom, GAME_H / c->zoom};
+}
