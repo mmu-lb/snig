@@ -39,6 +39,7 @@ void DebugDraw(const Game *g) {
     Line("Camera: (%.1f, %.1f) ", g->camera.target.x, g->camera.target.y);
     Line("Player center: (%.1f, %.1f) ", PlayerCenter(&g->player).x, PlayerCenter(&g->player).y);
     Line("Player direction: %d ", g->player.dir);
+    Line("Angle: %.1f ", g->player.angle * RAD2DEG);
     Line("Screen: %dx%d", GetScreenWidth(), GetScreenHeight());
     Line("Render: %dx%d", GetRenderWidth(), GetRenderHeight());
 

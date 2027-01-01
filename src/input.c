@@ -19,7 +19,13 @@ void InputPoll(Input *in, Vector2 mouse) {
     in->panHeld = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);   
 
     in->toggleDebug = IsKeyPressed(KEY_Q);
-}
+
+    in->brushSelect = 0;
+    for (int k = KEY_ONE; k <= KEY_NINE; k++)
+        if (IsKeyPressed(k)) in->brushSelect = k - KEY_ONE + 1;
+
+    in->flipH = IsKeyPressed(KEY_H);
+    in->flipV = IsKeyPressed(KEY_V);}
 
 void InputEndStep(Input *in) {
     in->jumpPressed = false;
