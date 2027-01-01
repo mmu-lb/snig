@@ -9,7 +9,7 @@
 #define GAME_H    288
 #define TILE_SIZE 16
 
-#define FPS_TARGET 60.0f
+#define PHYSICS_HZ 60.0f
 
 #define GRAVITY 900.0f
  

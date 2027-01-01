@@ -10,6 +10,8 @@ static char lines[DEBUG_MAX_LINES][DEBUG_LINE_LENGTH];
 static int  lineCount;
 
 void DebugInit(void) {
+    if (!FileExists(DEBUG_FONT)) TraceLog(LOG_ERROR, "Could not find debug font. Using default.", DEBUG_FONT);
+    // LoadFontEx will use a default font if it has issues loading specified font.
     debugFont = LoadFontEx(DEBUG_FONT, DEBUG_FONT_SIZE, NULL, 0);
     SetTextureFilter(debugFont.texture, TEXTURE_FILTER_BILINEAR);
 }
