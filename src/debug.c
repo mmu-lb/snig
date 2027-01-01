@@ -42,6 +42,7 @@ void DebugDraw(const Game *g) {
     Line("Angle: %.1f ", g->player.angle * RAD2DEG);
     Line("Screen: %dx%d", GetScreenWidth(), GetScreenHeight());
     Line("Render: %dx%d", GetRenderWidth(), GetRenderHeight());
+    Line("View: %.0f x %d (zoom %.2f)", g->view.viewW, GAME_H, g->view.zoom);
 
     Rectangle rec = {DEBUG_X, DEBUG_Y, DEBUG_W, lineCount * DEBUG_FONT_SIZE + 2 * DEBUG_MARGIN};
     DrawRectangleRec(rec, Fade(DEBUG_BG, DEBUG_BG_ALPHA));

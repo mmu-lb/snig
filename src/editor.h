@@ -7,7 +7,7 @@
 
 #define GRID_COLOUR DARKGRAY
 
-void EditorUpdate(Level *lvl, const Input *input, Camera2D camera, const char *path);
+void EditorUpdate(Level *lvl, const Input *input, Camera2D camera, Rectangle view, const char *path);
 void EditorDraw(const Input *input, Camera2D camera, Rectangle view);
 void EditorDrawHud(void);
 

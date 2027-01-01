@@ -6,11 +6,13 @@
 #include "level.h"
 #include "player.h"
 #include "input.h"
+#include "camera.h"
 
 typedef struct {
   Level    level;
   Player   player;
   Camera2D camera;
+  Viewport view;
   bool     editing;
   bool     showDebug;
 } Game;

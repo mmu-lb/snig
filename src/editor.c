@@ -18,17 +18,17 @@ static const Tile brushTiles[] = {
 };
 static Tile brush = { .tileType = TILE_FLAT };
 
-static bool TileUnderMouse(const Input *in, Camera2D cam, int *col, int *row) {
-    if (in->mouse.x < 0 || in->mouse.y < 0 || in->mouse.x >= GAME_W || in->mouse.y >= GAME_H) return false;
-
+static bool TileUnderMouse(const Input *in, Camera2D cam, Rectangle view, int *col, int *row) {
     Vector2 w = GetScreenToWorld2D(in->mouse, cam);
+    if (w.x < view.x || w.y < view.y || w.x >= view.x + view.width || w.y >= view.y + view.height) return false;
+
     *col = (int) floorf(w.x / TILE_SIZE);
     *row = (int) floorf(w.y / TILE_SIZE);
 
     return *col >= 0 && *col < LEVEL_COLS && *row >= 0 && *row < LEVEL_ROWS;
 }
 
-void EditorUpdate(Level *lvl, const Input *in, Camera2D cam, const char *path) {
+void EditorUpdate(Level *lvl, const Input *in, Camera2D cam, Rectangle view, const char *path) {
     int n = (int)(sizeof brushTiles / sizeof brushTiles[0]);
     if (in->brushSelect >= 1 && in->brushSelect <= n) {
         bool fx = brush.flipX, fy = brush.flipY;        // keep the current flips
@@ -40,7 +40,7 @@ void EditorUpdate(Level *lvl, const Input *in, Camera2D cam, const char *path) {
     if (in->flipV) brush.flipY = !brush.flipY;
 
     int col, row;
-    if (TileUnderMouse(in, cam, &col, &row)) {
+    if (TileUnderMouse(in, cam, view, &col, &row)) {
         if (in->paint) lvl->grid[row][col] = brush;
         if (in->erase) lvl->grid[row][col] = (Tile){0};
     }
@@ -61,7 +61,7 @@ void EditorDraw(const Input *in, Camera2D cam, Rectangle view) {
     for (int c = t.c0; c <= t.c1 + 1; c++) DrawLine(c * TILE_SIZE, t.r0 * TILE_SIZE, c * TILE_SIZE, (t.r1 + 1) * TILE_SIZE, GRID_COLOUR);
 
     int col, row;
-    if (TileUnderMouse(in, cam, &col, &row)) {
+    if (TileUnderMouse(in, cam, view, &col, &row)) {
         LevelDrawTile(&brush, col * TILE_SIZE, row * TILE_SIZE, Fade(RED, 0.5f));
         DrawRectangleLines(col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE, RED);
     }
