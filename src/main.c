@@ -4,11 +4,12 @@
 #include "game.h"
 #include "input.h"
 #include "debug.h"
+#include "screenshot.h"
 
 int main(void) {
     // set flags for window init. some flags must be set before init, others can be changed after.
     // HIGHDPI needed for this laptop, check other systems.
-    SetConfigFlags(FLAG_WINDOW_HIGHDPI | FLAG_VSYNC_HINT);
+    SetConfigFlags(FLAG_WINDOW_HIGHDPI | FLAG_VSYNC_HINT | FLAG_WINDOW_RESIZABLE);
     InitWindow(WINDOW_W, WINDOW_H, WINDOW_TITLE);
 
     // create a game struct, set elements to 0.
@@ -58,7 +59,9 @@ int main(void) {
             // my draw functions
             GameDraw(&game, &in);
             // debug drawn after everything else, so it lands on top.
-            DebugDraw(&game);
+            //
+            if (in.screenshot) ScreenshotSave();
+            DebugDraw(&game, &in);
         EndDrawing();
     }
     // debug uses resources, e.g font. needs unloading.

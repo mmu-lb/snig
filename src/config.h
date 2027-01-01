@@ -1,6 +1,7 @@
 #ifndef CONFIG_HEADER
 #define CONFIG_HEADER
 
+#define SCREENSHOT_FOLDER "./screenshots"
 #define WINDOW_TITLE "The Game"
 
 #define WINDOW_W  1024

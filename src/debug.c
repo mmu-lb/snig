@@ -1,5 +1,6 @@
 #include "debug.h"
 #include "game.h"
+#include "input.h"
 #include <stdarg.h>
 #include <raylib.h>
 #include <stddef.h>
@@ -30,7 +31,7 @@ static void Line(const char *fmt, ...) {
 }
 
 
-void DebugDraw(const Game *g) {
+void DebugDraw(const Game *g, const Input *in) {
     if (!g->showDebug) return;
 
     lineCount = 0;
@@ -39,6 +40,8 @@ void DebugDraw(const Game *g) {
     Line("Vel: (%.1f, %.1f) ", g->player.vel.x, g->player.vel.y);
     Line("Grounded: %s ", g->player.onGround ? "true" : "false");
     Line("Camera: (%.1f, %.1f) ", g->camera.target.x, g->camera.target.y);
+    Line("Mouse Pos: (%.1f, %.1f)", in->mouse.x, in->mouse.y);
+    Line("Mouse 1 | 2: (%s | %s)", IsMouseButtonDown(MOUSE_BUTTON_LEFT) ? "true": "false", IsMouseButtonDown(MOUSE_BUTTON_RIGHT) ? "true" : "false");
     Line("Player center: (%.1f, %.1f) ", PlayerCenter(&g->player).x, PlayerCenter(&g->player).y);
     Line("Player direction: %d ", g->player.dir);
     Line("Angle: %.1f ", g->player.angle * RAD2DEG);

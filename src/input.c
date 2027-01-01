@@ -19,6 +19,7 @@ void InputPoll(Input *in, Vector2 mouse) {
     in->panHeld = IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);   
 
     in->toggleDebug = IsKeyPressed(KEY_Q);
+    in->screenshot = IsKeyPressed(KEY_P);
 
     in->brushSelect = 0;
     for (int k = KEY_ONE; k <= KEY_NINE; k++)

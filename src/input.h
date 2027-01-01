@@ -10,6 +10,7 @@ typedef struct {
     bool    jumpPressed;
 
     bool    toggleDebug;
+    bool    screenshot;
 
     bool    toggleEdit;
     bool    paint;
@@ -18,6 +19,7 @@ typedef struct {
     Vector2 mouse;
     Vector2 mouseDelta;
     bool    panHeld;
+    
     int     brushSelect; // 0 = none, 1..9 = number key pressed this frame
     bool    flipH;
     bool    flipV;

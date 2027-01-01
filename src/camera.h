@@ -11,8 +11,8 @@
 
 #define CAMERA_MOUSE_GAIN   5.0f
 
-#define VIEW_MIN_ASPECT (4.0f / 3.0f)    // narrower than this gets bars top and bottom
-#define VIEW_MAX_ASPECT (21.0f / 9.0f)   // wider than this gets bars left and right
+#define VIEW_MIN_ASPECT     (4.0f / 3.0f)    // narrower than this gets bars top and bottom
+#define VIEW_MAX_ASPECT     (21.0f / 9.0f)   // wider than this gets bars left and right
 
 // How the game's view sits in the window. The view is always GAME_H world units tall.
 typedef struct {

@@ -6,7 +6,7 @@
 #include <raymath.h>
 
 Viewport ViewportCompute(float sw, float sh) {
-    if (sw < 1) sw = 1;                              // minimised window
+    if (sw < 1) sw = 1;
     if (sh < 1) sh = 1;
 
     float aspect = sw / sh;
